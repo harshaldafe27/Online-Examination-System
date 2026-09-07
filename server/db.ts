@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import bcrypt from 'bcryptjs';
 import { MongoClient, Db } from 'mongodb';
+import { initMySQL, isMySQLActive, isMySQLConfigured, mysqlDb } from './mysql.ts';
 
 export interface UserDoc {
   _id: string;
@@ -399,14 +400,31 @@ export async function initMongo(): Promise<boolean> {
   }
 }
 
-// Initialize on module load
-initMongo().catch(() => {});
+// Initialize on module load: prioritize MySQL if configured, otherwise MongoDB/Local Store
+if (isMySQLConfigured()) {
+  initMySQL().then((active) => {
+    if (active) {
+      console.log('[Database] Active persistence engine: MySQL');
+    } else {
+      initMongo().catch(() => {});
+    }
+  }).catch(() => {
+    initMongo().catch(() => {});
+  });
+} else {
+  initMongo().catch(() => {});
+}
 
-// Mongo DB abstraction layer
+// Database abstraction layer (seamlessly switches between MySQL, MongoDB, and local store)
 export const db = {
   isUsingRealMongo: () => isRealMongoConnected,
+  isUsingMySQL: () => isMySQLActive(),
 
   getStatus: async () => {
+    if (isMySQLActive()) {
+      return await mysqlDb.getStatus();
+    }
+
     const store = readStore();
     if (isRealMongoConnected && realDb) {
       try {
@@ -443,6 +461,9 @@ export const db = {
   // USERS
   users: {
     findByEmail: async (email: string): Promise<UserDoc | null> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.users.findByEmail(email);
+      }
       const normalized = email.toLowerCase().trim();
       if (isRealMongoConnected && realDb) {
         const doc = await realDb.collection('users').findOne({ email: normalized });
@@ -453,6 +474,9 @@ export const db = {
     },
 
     findById: async (id: string): Promise<UserDoc | null> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.users.findById(id);
+      }
       if (isRealMongoConnected && realDb) {
         const doc = await realDb.collection('users').findOne({ _id: id as any });
         return (doc as unknown as UserDoc) || null;
@@ -462,6 +486,9 @@ export const db = {
     },
 
     insertOne: async (user: Omit<UserDoc, '_id'>): Promise<UserDoc> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.users.insertOne(user);
+      }
       const newDoc: UserDoc = {
         _id: 'usr_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 7),
         ...user,
@@ -482,6 +509,9 @@ export const db = {
   // EXAMS
   exams: {
     findActive: async (): Promise<ExamDoc[]> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.exams.findActive();
+      }
       if (isRealMongoConnected && realDb) {
         const docs = await realDb.collection('exams').find({ isActive: true }).sort({ createdAt: -1 }).toArray();
         return docs as unknown as ExamDoc[];
@@ -491,6 +521,9 @@ export const db = {
     },
 
     findAll: async (): Promise<ExamDoc[]> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.exams.findAll();
+      }
       if (isRealMongoConnected && realDb) {
         const docs = await realDb.collection('exams').find({}).sort({ createdAt: -1 }).toArray();
         return docs as unknown as ExamDoc[];
@@ -500,6 +533,9 @@ export const db = {
     },
 
     findById: async (id: string): Promise<ExamDoc | null> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.exams.findById(id);
+      }
       if (isRealMongoConnected && realDb) {
         const doc = await realDb.collection('exams').findOne({ _id: id as any });
         return (doc as unknown as ExamDoc) || null;
@@ -509,6 +545,9 @@ export const db = {
     },
 
     insertOne: async (examData: Omit<ExamDoc, '_id' | 'createdAt'>): Promise<ExamDoc> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.exams.insertOne(examData);
+      }
       const newDoc: ExamDoc = {
         _id: 'exam_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
         ...examData,
@@ -526,6 +565,9 @@ export const db = {
     },
 
     deleteById: async (id: string): Promise<boolean> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.exams.deleteById(id);
+      }
       if (isRealMongoConnected && realDb) {
         await realDb.collection('exams').deleteOne({ _id: id as any });
       }
@@ -540,6 +582,9 @@ export const db = {
   // SUBMISSIONS
   submissions: {
     findAll: async (): Promise<SubmissionDoc[]> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.submissions.findAll();
+      }
       if (isRealMongoConnected && realDb) {
         const docs = await realDb.collection('submissions').find({}).sort({ submittedAt: -1 }).toArray();
         return docs as unknown as SubmissionDoc[];
@@ -549,6 +594,9 @@ export const db = {
     },
 
     findByUser: async (userId: string): Promise<SubmissionDoc[]> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.submissions.findByUser(userId);
+      }
       if (isRealMongoConnected && realDb) {
         const docs = await realDb.collection('submissions').find({ userId }).sort({ submittedAt: -1 }).toArray();
         return docs as unknown as SubmissionDoc[];
@@ -560,6 +608,9 @@ export const db = {
     },
 
     findById: async (id: string): Promise<SubmissionDoc | null> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.submissions.findById(id);
+      }
       if (isRealMongoConnected && realDb) {
         const doc = await realDb.collection('submissions').findOne({ _id: id as any });
         return (doc as unknown as SubmissionDoc) || null;
@@ -569,6 +620,9 @@ export const db = {
     },
 
     insertOne: async (submission: Omit<SubmissionDoc, '_id' | 'submittedAt'>): Promise<SubmissionDoc> => {
+      if (isMySQLActive()) {
+        return await mysqlDb.submissions.insertOne(submission);
+      }
       const newDoc: SubmissionDoc = {
         _id: 'sub_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 7),
         ...submission,

@@ -1,6 +1,7 @@
 import express, { Request, Response, Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { db, UserDoc, ExamDoc, SubmissionDoc, QuestionDoc, initMongo } from './db.ts';
+import { initMySQL } from './mysql.ts';
 
 export const apiRouter = Router();
 apiRouter.use(express.json());
@@ -492,5 +493,31 @@ apiRouter.post('/db/connect', async (req: Request, res: Response) => {
     res.json({ success: true, message: 'Successfully connected to MongoDB cluster!', status });
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message || 'Failed to connect' });
+  }
+});
+
+// Admin: Test & Connect local MySQL on-the-fly
+apiRouter.post('/db/mysql-connect', async (req: Request, res: Response) => {
+  try {
+    const { host, port, user, password, database } = req.body;
+    if (host) process.env.MYSQL_HOST = host;
+    if (port) process.env.MYSQL_PORT = String(port);
+    if (user) process.env.MYSQL_USER = user;
+    if (password !== undefined) process.env.MYSQL_PASSWORD = password;
+    if (database) process.env.MYSQL_DATABASE = database;
+
+    const connected = await initMySQL();
+    if (!connected) {
+      res.status(400).json({
+        success: false,
+        error: 'Could not connect to MySQL server with the provided credentials.',
+      });
+      return;
+    }
+
+    const status = await db.getStatus();
+    res.json({ success: true, message: 'Successfully connected to MySQL database!', status });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message || 'Failed to connect to MySQL' });
   }
 });
