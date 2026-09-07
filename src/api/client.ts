@@ -109,4 +109,10 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ uri }),
     }),
+
+  connectMySQL: (payload: { host: string; port?: number; user: string; password?: string; database: string }) =>
+    request<{ success: boolean; message: string; status: DbStatus }>('/api/db/mysql-connect', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
 };
