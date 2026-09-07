@@ -1,0 +1,386 @@
+{
+  "users": [
+    {
+      "_id": "usr_admin_01",
+      "name": "System Administrator",
+      "email": "admin@exam.com",
+      "passwordHash": "$2b$10$4QkxO14SkvunAx38tVTXW.cJyUOSJnz7sFoqSy9MKPMp2F3ONSGbu",
+      "role": "admin",
+      "createdAt": "2026-08-08T13:43:09.132Z"
+    },
+    {
+      "_id": "usr_std_01",
+      "name": "Sophia Chen",
+      "email": "sophia.chen@example.edu",
+      "passwordHash": "$2b$10$e6nn3e9uiJVeeNvUrPZhMuPdta9ty9sJbMf2V2AZ77YjzwHkS6DEC",
+      "role": "student",
+      "createdAt": "2026-08-23T13:43:09.132Z"
+    },
+    {
+      "_id": "usr_std_02",
+      "name": "Marcus Vance",
+      "email": "marcus.v@example.edu",
+      "passwordHash": "$2b$10$Sn6V/820lHkMUOn8dHl7FuH.q6UrmSFVcAbMZBCv6RZ35hRLtvvu6",
+      "role": "student",
+      "createdAt": "2026-08-28T13:43:09.132Z"
+    },
+    {
+      "_id": "usr_mtrapd0gktrdk",
+      "name": "Alex Morgan",
+      "email": "alex.m@example.edu",
+      "passwordHash": "$2b$10$cMYVnqHpRIoToDhnB9uliee.tKVQpAmfqatcFvoeZ5HE5tpEknGB6",
+      "role": "student",
+      "createdAt": "2026-09-07T13:47:44.032Z"
+    }
+  ],
+  "exams": [
+    {
+      "_id": "exam_js_01",
+      "title": "Full-Stack Web Development & Modern JavaScript",
+      "description": "Test your comprehensive knowledge of asynchronous programming, React fundamentals, ES6+ features, and RESTful API architecture.",
+      "category": "Software Engineering",
+      "durationMinutes": 15,
+      "passPercentage": 60,
+      "createdAt": "2026-08-24T13:43:09.132Z",
+      "createdBy": "admin@exam.com",
+      "isActive": true,
+      "questions": [
+        {
+          "id": "q1",
+          "text": "What will be the output of `console.log(typeof null)` in JavaScript?",
+          "options": [
+            "\"null\"",
+            "\"undefined\"",
+            "\"object\"",
+            "\"boolean\""
+          ],
+          "correctOptionIndex": 2,
+          "points": 10,
+          "explanation": "In JavaScript, typeof null returns \"object\" due to a historical design legacy in the language implementation."
+        },
+        {
+          "id": "q2",
+          "text": "Which React hook is primarily utilized to encapsulate and execute side-effects after DOM renders?",
+          "options": [
+            "useState",
+            "useEffect",
+            "useMemo",
+            "useReducer"
+          ],
+          "correctOptionIndex": 1,
+          "points": 10,
+          "explanation": "useEffect is specifically engineered to handle mutations, subscriptions, timers, and external API requests after rendering."
+        },
+        {
+          "id": "q3",
+          "text": "What is the primary architectural purpose of a Promise in asynchronous JavaScript?",
+          "options": [
+            "To block the single execution thread until a heavy task finishes",
+            "To represent an eventual completion or failure of an asynchronous operation",
+            "To convert asynchronous functions directly into synchronous routines",
+            "To encrypt network packets sent via fetch"
+          ],
+          "correctOptionIndex": 1,
+          "points": 10,
+          "explanation": "A Promise acts as a proxy for a value not necessarily known when the promise is created, facilitating clean asynchronous flow."
+        },
+        {
+          "id": "q4",
+          "text": "Which HTTP method is conventionally designated as idempotent when updating a complete resource representation?",
+          "options": [
+            "POST",
+            "PUT",
+            "PATCH",
+            "CONNECT"
+          ],
+          "correctOptionIndex": 1,
+          "points": 10,
+          "explanation": "PUT is idempotent according to RFC 7231, meaning multiple identical requests must yield the exact same resource state."
+        },
+        {
+          "id": "q5",
+          "text": "In Node.js event-driven architecture, what role does the Event Loop play?",
+          "options": [
+            "Compiles TypeScript files to machine byte-code",
+            "Orchestrates non-blocking I/O operations by delegating tasks and executing callbacks",
+            "Encrypts HTTP cookies across client sessions",
+            "Allocates hardware graphics RAM for rendering components"
+          ],
+          "correctOptionIndex": 1,
+          "points": 10,
+          "explanation": "The event loop allows Node.js to perform non-blocking I/O operations by offloading operations to the system kernel whenever possible."
+        }
+      ]
+    },
+    {
+      "_id": "exam_py_02",
+      "title": "Python Programming & Data Structures",
+      "description": "Assess foundational Python proficiency including collections, memory semantics, decorators, and algorithmic complexity.",
+      "category": "Computer Science",
+      "durationMinutes": 10,
+      "passPercentage": 50,
+      "createdAt": "2026-08-31T13:43:09.132Z",
+      "createdBy": "admin@exam.com",
+      "isActive": true,
+      "questions": [
+        {
+          "id": "q2_1",
+          "text": "Which of the following Python standard data structures is immutable?",
+          "options": [
+            "List",
+            "Dictionary",
+            "Set",
+            "Tuple"
+          ],
+          "correctOptionIndex": 3,
+          "points": 10,
+          "explanation": "Tuples in Python cannot have their elements altered, inserted, or removed once initialized."
+        },
+        {
+          "id": "q2_2",
+          "text": "What is the average time complexity for accessing a key in a Python dictionary (hash map)?",
+          "options": [
+            "O(1)",
+            "O(n)",
+            "O(log n)",
+            "O(n^2)"
+          ],
+          "correctOptionIndex": 0,
+          "points": 10,
+          "explanation": "Due to hash-table hashing, dictionary lookup operates in O(1) constant amortized time."
+        },
+        {
+          "id": "q2_3",
+          "text": "What does the `@` symbol denote when positioned above a function definition in Python?",
+          "options": [
+            "An asynchronous background thread",
+            "A function decorator",
+            "A global variable declaration",
+            "A C-extension hook"
+          ],
+          "correctOptionIndex": 1,
+          "points": 10,
+          "explanation": "The @ syntax is syntactic sugar for wrapping a function inside a decorator callable."
+        },
+        {
+          "id": "q2_4",
+          "text": "What is the purpose of the `__init__` method in a Python class?",
+          "options": [
+            "To clean up heap memory when an object is garbage collected",
+            "To initialize the attributes of a newly created instance",
+            "To declare static class methods",
+            "To define custom operator overloading for addition"
+          ],
+          "correctOptionIndex": 1,
+          "points": 10,
+          "explanation": "__init__ is the initializer method called automatically right after an instance has been allocated by __new__."
+        }
+      ]
+    },
+    {
+      "_id": "exam_db_03",
+      "title": "Database Architecture & MongoDB Fundamentals",
+      "description": "Evaluate your understanding of document datastores, indexing strategies, ACID guarantees, and BSON query operators.",
+      "category": "Database Systems",
+      "durationMinutes": 12,
+      "passPercentage": 70,
+      "createdAt": "2026-09-04T13:43:09.132Z",
+      "createdBy": "admin@exam.com",
+      "isActive": true,
+      "questions": [
+        {
+          "id": "q3_1",
+          "text": "What is the binary JSON encoding standard natively utilized by MongoDB called?",
+          "options": [
+            "JSONB",
+            "BSON",
+            "ProtoBuf",
+            "Avro"
+          ],
+          "correctOptionIndex": 1,
+          "points": 10,
+          "explanation": "BSON (Binary JSON) extends JSON with support for dates, raw binary data, 64-bit integers, and ObjectIds."
+        },
+        {
+          "id": "q3_2",
+          "text": "Which operator in MongoDB is used to update the value of a specific field without overwriting the entire document?",
+          "options": [
+            "$modify",
+            "$replace",
+            "$set",
+            "$push"
+          ],
+          "correctOptionIndex": 2,
+          "points": 10,
+          "explanation": "The $set operator replaces the value of a field with the specified value while retaining other document properties."
+        },
+        {
+          "id": "q3_3",
+          "text": "What index type should you create in MongoDB to enforce uniqueness across user email addresses?",
+          "options": [
+            "TTL Index",
+            "Unique Index",
+            "Geospatial 2dsphere Index",
+            "Text Wildcard Index"
+          ],
+          "correctOptionIndex": 1,
+          "points": 10,
+          "explanation": "A unique index causes MongoDB to reject duplicate values for the indexed field (e.g. { unique: true })."
+        },
+        {
+          "id": "q3_4",
+          "text": "In MongoDB aggregation framework, which pipeline stage filters documents similarly to a find query?",
+          "options": [
+            "$filter",
+            "$where",
+            "$match",
+            "$project"
+          ],
+          "correctOptionIndex": 2,
+          "points": 10,
+          "explanation": "$match filters the documents to pass only the documents that match the specified condition(s) to the next pipeline stage."
+        }
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "_id": "sub_01",
+      "examId": "exam_js_01",
+      "examTitle": "Full-Stack Web Development & Modern JavaScript",
+      "userId": "usr_std_01",
+      "userName": "Sophia Chen",
+      "userEmail": "sophia.chen@example.edu",
+      "answers": [
+        {
+          "questionId": "q1",
+          "selectedOptionIndex": 2,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        },
+        {
+          "questionId": "q2",
+          "selectedOptionIndex": 1,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        },
+        {
+          "questionId": "q3",
+          "selectedOptionIndex": 1,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        },
+        {
+          "questionId": "q4",
+          "selectedOptionIndex": 1,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        },
+        {
+          "questionId": "q5",
+          "selectedOptionIndex": 1,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        }
+      ],
+      "totalQuestions": 5,
+      "correctCount": 5,
+      "score": 50,
+      "totalPossiblePoints": 50,
+      "percentage": 100,
+      "isPassed": true,
+      "timeSpentSeconds": 520,
+      "submittedAt": "2026-09-05T13:43:09.132Z"
+    },
+    {
+      "_id": "sub_02",
+      "examId": "exam_py_02",
+      "examTitle": "Python Programming & Data Structures",
+      "userId": "usr_std_02",
+      "userName": "Marcus Vance",
+      "userEmail": "marcus.v@example.edu",
+      "answers": [
+        {
+          "questionId": "q2_1",
+          "selectedOptionIndex": 3,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        },
+        {
+          "questionId": "q2_2",
+          "selectedOptionIndex": 0,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        },
+        {
+          "questionId": "q2_3",
+          "selectedOptionIndex": 0,
+          "isCorrect": false,
+          "pointsAwarded": 0
+        },
+        {
+          "questionId": "q2_4",
+          "selectedOptionIndex": 1,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        }
+      ],
+      "totalQuestions": 4,
+      "correctCount": 3,
+      "score": 30,
+      "totalPossiblePoints": 40,
+      "percentage": 75,
+      "isPassed": true,
+      "timeSpentSeconds": 340,
+      "submittedAt": "2026-09-06T13:43:09.132Z"
+    },
+    {
+      "_id": "sub_mtrapjmj4g7fw",
+      "examId": "exam_js_01",
+      "examTitle": "Full-Stack Web Development & Modern JavaScript",
+      "userId": "usr_std_01",
+      "userName": "Sophia Chen",
+      "userEmail": "sophia.chen@example.edu",
+      "answers": [
+        {
+          "questionId": "q1",
+          "selectedOptionIndex": 2,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        },
+        {
+          "questionId": "q2",
+          "selectedOptionIndex": 1,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        },
+        {
+          "questionId": "q3",
+          "selectedOptionIndex": 1,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        },
+        {
+          "questionId": "q4",
+          "selectedOptionIndex": 1,
+          "isCorrect": true,
+          "pointsAwarded": 10
+        },
+        {
+          "questionId": "q5",
+          "selectedOptionIndex": 0,
+          "isCorrect": false,
+          "pointsAwarded": 0
+        }
+      ],
+      "totalQuestions": 5,
+      "correctCount": 4,
+      "score": 40,
+      "totalPossiblePoints": 50,
+      "percentage": 80,
+      "isPassed": true,
+      "timeSpentSeconds": 240,
+      "submittedAt": "2026-09-07T13:47:52.603Z"
+    }
+  ]
+}

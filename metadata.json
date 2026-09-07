@@ -1,0 +1,6 @@
+{
+  "name": "Online Examination System",
+  "description": "Comprehensive online examination system for students to take timed exams and view detailed results, with an admin control dashboard to create exams, manage questions, and evaluate student scores backed by MongoDB storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
