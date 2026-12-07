@@ -7,6 +7,10 @@ let isConnected = false;
 let hasAttemptedConnection = false;
 let connectionError: string | null = null;
 
+function toMySQLDateTime(date = new Date()): string {
+  return date.toISOString().slice(0, 19).replace('T', ' ');
+}
+
 // Row mappers to ensure identical object structure with MongoDB/FileStore
 function mapUserRow(row: any): UserDoc {
   return {
@@ -315,7 +319,7 @@ export const mysqlDb = {
       if (!pool) throw new Error('MySQL pool is not initialized');
       const id = 'usr_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
       const email = user.email.toLowerCase().trim();
-      const createdAt = new Date().toISOString();
+      const createdAt = toMySQLDateTime();
 
       await pool.query(
         'INSERT INTO `users` (`id`, `name`, `email`, `password_hash`, `role`, `created_at`) VALUES (?, ?, ?, ?, ?, ?)',
@@ -361,7 +365,7 @@ export const mysqlDb = {
     insertOne: async (examData: Omit<ExamDoc, '_id' | 'createdAt'>): Promise<ExamDoc> => {
       if (!pool) throw new Error('MySQL pool is not initialized');
       const id = 'exam_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 6);
-      const createdAt = new Date().toISOString();
+      const createdAt = toMySQLDateTime();
 
       await pool.query(
         `INSERT INTO \`exams\` (\`id\`, \`title\`, \`description\`, \`category\`, \`duration_minutes\`, \`pass_percentage\`, \`questions\`, \`created_by\`, \`is_active\`, \`created_at\`)
@@ -425,7 +429,7 @@ export const mysqlDb = {
     insertOne: async (submission: Omit<SubmissionDoc, '_id' | 'submittedAt'>): Promise<SubmissionDoc> => {
       if (!pool) throw new Error('MySQL pool is not initialized');
       const id = 'sub_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
-      const submittedAt = new Date().toISOString();
+      const submittedAt = toMySQLDateTime();
 
       await pool.query(
         `INSERT INTO \`submissions\` (

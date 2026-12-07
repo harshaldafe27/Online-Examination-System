@@ -31,6 +31,14 @@
       "passwordHash": "$2b$10$cMYVnqHpRIoToDhnB9uliee.tKVQpAmfqatcFvoeZ5HE5tpEknGB6",
       "role": "student",
       "createdAt": "2026-09-07T13:47:44.032Z"
+    },
+    {
+      "_id": "usr_mtrfi6mwrjgkv",
+      "name": "Piyush Gudhe",
+      "email": "piyush@gmail.com",
+      "passwordHash": "$2b$10$kF5t.RPOJKcH3YONuK1vROKXWj8Azc7T5HX/S6WFJ.a3ZAfhk82W2",
+      "role": "student",
+      "createdAt": "2026-09-07T16:02:07.256Z"
     }
   ],
   "exams": [
