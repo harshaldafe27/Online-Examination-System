@@ -4,15 +4,18 @@
 
 <p>A full-stack online examination platform supporting Student and Admin roles.</p>
 
-![React](https://img.shields.io/badge/REACT-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Node.js](https://img.shields.io/badge/NODE.JS-18+-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/EXPRESS-4-000000?style=for-the-badge&logo=express&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TYPESCRIPT-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MONGODB-7-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![MySQL](https://img.shields.io/badge/MYSQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/TAILWINDCSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Vite](https://img.shields.io/badge/VITE-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-
+<!-- start modtion -->
+<p>
+    <img src="https://img.shields.io/badge/REACT-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="Read.js">
+    <img src="https://img.shields.io/badge/NODE.JS-18+-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">
+    <img src="https://img.shields.io/badge/EXPRESS-4-000000?style=for-the-badge&logo=express&logoColor=white" alt"Express">
+    <img src="https://img.shields.io/badge/TYPESCRIPT-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt"TypeScript">
+    <img src="https://img.shields.io/badge/MONGODB-7-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt"MongoDB">
+    <img src="https://img.shields.io/badge/MYSQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt"MySQL">
+    <img src="https://img.shields.io/badge/TAILWINDCSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt"TaiwindCSS">
+    <img src="https://img.shields.io/badge/VITE-6-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt"Vite">
+</p>
+<!-- end modification -->
 </div>
 
 ---
